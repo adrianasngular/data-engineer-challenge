@@ -14,3 +14,4 @@ logs/
 dbt_packages/
 .user.yml
 platform/k6/results/
+.DS_Store

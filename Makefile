@@ -15,7 +15,7 @@ source: ## Levanta el sistema origen (localhost:3001) y Kafka (localhost:19092)
 	docker compose up -d --build redpanda source-system
 
 deploy: ## Crea o actualiza tus objetos en Snowflake (idempotente)
-	@echo "TODO: implementa 'make deploy'"; exit 1
+	.venv/bin/python -m retail.pipeline deploy
 
 run-day: ## make run-day DATE=YYYY-MM-DD -> integra lo publicado hasta DATE (incluido)
 	@test -n "$(DATE)" || (echo "Uso: make run-day DATE=YYYY-MM-DD"; exit 2)
@@ -23,7 +23,7 @@ run-day: ## make run-day DATE=YYYY-MM-DD -> integra lo publicado hasta DATE (inc
 
 backfill: ## make backfill FROM=YYYY-MM-DD TO=YYYY-MM-DD
 	@test -n "$(FROM)" -a -n "$(TO)" || (echo "Uso: make backfill FROM=YYYY-MM-DD TO=YYYY-MM-DD"; exit 2)
-	@echo "TODO: implementa 'make backfill' ($(FROM)..$(TO))"; exit 1
+	.venv/bin/python -m retail.pipeline backfill --from $(FROM) --to $(TO)
 
 stream: ## Arranca tu procesamiento de eventos en segundo plano y devuelve el control
 	@echo "TODO: implementa 'make stream'"; exit 1
