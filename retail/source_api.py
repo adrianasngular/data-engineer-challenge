@@ -4,6 +4,7 @@ import random
 import time
 
 import requests
+import hashlib
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -55,3 +56,16 @@ class SourceClient:
 
     def fx_rates(self, start, end):
         return self.get("/v1/fx-rates", {"from": start.isoformat(), "to": end.isoformat()}).json()
+
+    def list_exports(self, start, end):
+        body = self.get("/v1/exports", {"system": "pos-b", "from": start.isoformat(), "to": end.isoformat()}).json()
+        return body["files"]
+
+    def download_export(self, meta):
+        """Descarga un fichero y comprueba su huella SHA-256. Si no coincide, lo vuelve a intentar."""
+        for attempt in range(3):
+            content = self.get(meta["url"]).content
+            if hashlib.sha256(content).hexdigest() == meta["sha256"]:
+                return content
+            print(f"  {meta['file']}: SHA-256 no coincide, reintento")
+        raise RuntimeError(f"{meta['file']} llega corrupto")

@@ -19,7 +19,7 @@ deploy: ## Crea o actualiza tus objetos en Snowflake (idempotente)
 
 run-day: ## make run-day DATE=YYYY-MM-DD -> integra lo publicado hasta DATE (incluido)
 	@test -n "$(DATE)" || (echo "Uso: make run-day DATE=YYYY-MM-DD"; exit 2)
-	@echo "TODO: implementa 'make run-day' ($(DATE))"; exit 1
+	.venv/bin/python -m retail.pipeline run-day --date $(DATE)
 
 backfill: ## make backfill FROM=YYYY-MM-DD TO=YYYY-MM-DD
 	@test -n "$(FROM)" -a -n "$(TO)" || (echo "Uso: make backfill FROM=YYYY-MM-DD TO=YYYY-MM-DD"; exit 2)
