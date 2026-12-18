@@ -32,7 +32,13 @@ test: ## Tus tests (unitarios, de datos, de la API...)
 	@echo "TODO: implementa 'make test'"; exit 1
 
 api: ## Levanta tu API en :5000 en segundo plano y devuelve el control
-	@echo "TODO: implementa 'make api'"; exit 1
+	@mkdir -p .run
+	@if [ -f .run/api.pid ] && kill -0 $$(cat .run/api.pid) 2>/dev/null; then \
+		echo "La API ya está arrancada (PID $$(cat .run/api.pid))"; \
+	else \
+		nohup .venv/bin/uvicorn retail.api:app --host 0.0.0.0 --port 5000 > .run/api.log 2>&1 & echo $$! > .run/api.pid; \
+		echo "API arrancada en http://localhost:5000 (PID $$(cat .run/api.pid)) - logs en .run/api.log"; \
+	fi
 
 web: ## Levanta tu dashboard en :8080 en segundo plano y devuelve el control
 	@echo "TODO: implementa 'make web'"; exit 1
@@ -41,7 +47,13 @@ mcp: ## (Opcional) Arranca tu servidor MCP en :7000 en segundo plano
 	@echo "No implementado (opcional)"; exit 1
 
 stop: ## Para la API, el dashboard, el procesamiento de eventos y el MCP
-	@echo "TODO: implementa 'make stop'"; exit 1
+	@for f in .run/*.pid; do \
+		[ -f "$$f" ] || continue; \
+		pid=$$(cat "$$f"); \
+		if kill $$pid 2>/dev/null; then echo "Parado $$(basename $$f .pid) (PID $$pid)"; \
+		else echo "$$(basename $$f .pid) no estaba en marcha"; fi; \
+		rm -f "$$f"; \
+	done; echo "make stop terminado"
 
 selfcheck: ## Comprueba que podemos leer tu vista, tu topic y tu API (API=... KAFKA=...)
 	python -m pip install -q -r selfcheck/requirements.txt
