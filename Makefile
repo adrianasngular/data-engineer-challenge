@@ -46,6 +46,15 @@ web: ## Levanta tu dashboard en :8080 en segundo plano y devuelve el control
 	docker run -d --name retail-web -p 8080:80 $(if $(filter Linux,$(shell uname -s)),--add-host=host.docker.internal:host-gateway,) retail-web
 	@echo "Dashboard en http://localhost:8080"
 
+dev: ## Dashboard en modo desarrollo (Vite, :5173) en segundo plano, con recarga al guardar
+	@mkdir -p .run
+	@if [ -f .run/dev.pid ] && kill -0 $$(cat .run/dev.pid) 2>/dev/null; then \
+		echo "Vite ya está arrancado (PID $$(cat .run/dev.pid))"; \
+	else \
+		nohup ./web/node_modules/.bin/vite web --port 5173 > .run/dev.log 2>&1 & echo $$! > .run/dev.pid; \
+		echo "Dashboard (desarrollo) en http://localhost:5173 (PID $$(cat .run/dev.pid)) - logs en .run/dev.log"; \
+	fi
+
 mcp: ## (Opcional) Arranca tu servidor MCP en :7000 en segundo plano
 	@echo "No implementado (opcional)"; exit 1
 
