@@ -26,7 +26,13 @@ backfill: ## make backfill FROM=YYYY-MM-DD TO=YYYY-MM-DD
 	.venv/bin/python -m retail.pipeline backfill --from $(FROM) --to $(TO)
 
 stream: ## Arranca tu procesamiento de eventos en segundo plano y devuelve el control
-	@echo "TODO: implementa 'make stream'"; exit 1
+	@mkdir -p .run
+	@if [ -f .run/stream.pid ] && kill -0 $$(cat .run/stream.pid) 2>/dev/null; then \
+		echo "El stream ya está arrancado (PID $$(cat .run/stream.pid))"; \
+	else \
+		nohup .venv/bin/python -m retail.stream > .run/stream.log 2>&1 & echo $$! > .run/stream.pid; \
+		echo "Stream arrancado (PID $$(cat .run/stream.pid)) - logs en .run/stream.log"; \
+	fi
 
 test: ## Tus tests (unitarios, de datos, de la API...)
 	@echo "TODO: implementa 'make test'"; exit 1
