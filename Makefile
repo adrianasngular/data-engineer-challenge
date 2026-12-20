@@ -35,7 +35,7 @@ stream: ## Arranca tu procesamiento de eventos en segundo plano y devuelve el co
 	fi
 
 test: ## Tus tests (unitarios, de datos, de la API...)
-	@echo "TODO: implementa 'make test'"; exit 1
+	.venv/bin/python -m pytest
 
 api: ## Levanta tu API en :5000 en segundo plano y devuelve el control
 	@mkdir -p .run
