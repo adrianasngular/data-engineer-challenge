@@ -18,7 +18,7 @@ help:
 # NUEVO: la marca solo se crea al final; si cambian los requirements, se reinstala
 $(VENV_READY): requirements.txt requirements-dev.txt
 	@echo "Preparando el entorno de Python en .venv con $(PYTHON_BIN)..."
-	$(PYTHON_BIN) -m venv .venv
+	@test -x .venv/bin/python || $(PYTHON_BIN) -m venv .venv
 	.venv/bin/python -m pip install -q --upgrade pip
 	.venv/bin/python -m pip install -q -r requirements-dev.txt
 	@touch $(VENV_READY)
