@@ -6,26 +6,40 @@ SHELL := /bin/bash
 -include .env
 export
 
-.PHONY: help source deploy run-day backfill stream test api web mcp stop selfcheck load-test
+.PHONY: help install source deploy run-day backfill stream test api web dev mcp stop selfcheck load-test
+
+# NUEVO: entorno virtual de Python, creado e instalado automáticamente la primera vez
+PYTHON_BIN ?= $(shell command -v python3.12 2>/dev/null || command -v python3)
+VENV_READY := .venv/.installed
 
 help:
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
 
+# NUEVO: la marca solo se crea al final; si cambian los requirements, se reinstala
+$(VENV_READY): requirements.txt requirements-dev.txt
+	@echo "Preparando el entorno de Python en .venv con $(PYTHON_BIN)..."
+	$(PYTHON_BIN) -m venv .venv
+	.venv/bin/python -m pip install -q --upgrade pip
+	.venv/bin/python -m pip install -q -r requirements-dev.txt
+	@touch $(VENV_READY)
+
+install: $(VENV_READY) ## Crea el entorno de Python e instala las dependencias (automático en los demás comandos)
+
 source: ## Levanta el sistema origen (localhost:3001) y Kafka (localhost:19092)
 	docker compose up -d --build redpanda source-system
 
-deploy: ## Crea o actualiza tus objetos en Snowflake (idempotente)
+deploy: $(VENV_READY) ## Crea o actualiza tus objetos en Snowflake (idempotente)
 	.venv/bin/python -m retail.pipeline deploy
 
-run-day: ## make run-day DATE=YYYY-MM-DD -> integra lo publicado hasta DATE (incluido)
+run-day: $(VENV_READY) ## make run-day DATE=YYYY-MM-DD -> integra lo publicado hasta DATE (incluido)
 	@test -n "$(DATE)" || (echo "Uso: make run-day DATE=YYYY-MM-DD"; exit 2)
 	.venv/bin/python -m retail.pipeline run-day --date $(DATE)
 
-backfill: ## make backfill FROM=YYYY-MM-DD TO=YYYY-MM-DD
+backfill: $(VENV_READY) ## make backfill FROM=YYYY-MM-DD TO=YYYY-MM-DD
 	@test -n "$(FROM)" -a -n "$(TO)" || (echo "Uso: make backfill FROM=YYYY-MM-DD TO=YYYY-MM-DD"; exit 2)
 	.venv/bin/python -m retail.pipeline backfill --from $(FROM) --to $(TO)
 
-stream: ## Arranca tu procesamiento de eventos en segundo plano y devuelve el control
+stream: $(VENV_READY) ## Arranca tu procesamiento de eventos en segundo plano y devuelve el control
 	@mkdir -p .run
 	@if [ -f .run/stream.pid ] && kill -0 $$(cat .run/stream.pid) 2>/dev/null; then \
 		echo "El stream ya está arrancado (PID $$(cat .run/stream.pid))"; \
@@ -34,10 +48,10 @@ stream: ## Arranca tu procesamiento de eventos en segundo plano y devuelve el co
 		echo "Stream arrancado (PID $$(cat .run/stream.pid)) - logs en .run/stream.log"; \
 	fi
 
-test: ## Tus tests (unitarios, de datos, de la API...)
+test: $(VENV_READY) ## Tus tests (unitarios, de datos, de la API...)
 	.venv/bin/python -m pytest
 
-api: ## Levanta tu API en :5000 en segundo plano y devuelve el control
+api: $(VENV_READY) ## Levanta tu API en :5000 en segundo plano y devuelve el control
 	@mkdir -p .run
 	@if [ -f .run/api.pid ] && kill -0 $$(cat .run/api.pid) 2>/dev/null; then \
 		echo "La API ya está arrancada (PID $$(cat .run/api.pid))"; \
