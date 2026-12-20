@@ -3,6 +3,7 @@ import { apiGet } from "./api.js";
 import { addDays } from "./format.js";
 import Filters from "./components/Filters.jsx";
 import KpiCards from "./components/KpiCards.jsx";
+import DailyChart from "./components/DailyChart.jsx";
 
 export default function App() {
   const [freshness, setFreshness] = useState(null);
@@ -51,6 +52,7 @@ export default function App() {
       {error && <p className="error">{error}</p>}
       {!daily && !error && <p>Cargando…</p>}
       {daily && <KpiCards totals={daily.totals} />}
+      {daily && <DailyChart days={daily.days} />}
     </main>
   );
 }
