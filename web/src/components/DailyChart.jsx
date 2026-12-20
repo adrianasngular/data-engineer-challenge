@@ -32,10 +32,10 @@ function ChartTooltip({ active, payload }) {
   );
 }
 
-export default function DailyChart({ days }) {
+export default function DailyChart({ days, title = "Ventas netas por día" }) {
   return (
     <section className="section">
-      <h2 className="section-title">Ventas netas por día</h2>
+      <h2 className="section-title">{title}</h2>
       <ResponsiveContainer width="100%" height={280}>
         <BarChart data={days} margin={{ top: 8, right: 0, bottom: 0, left: 0 }}>
           <CartesianGrid vertical={false} stroke="#eeeeee" />
@@ -48,7 +48,7 @@ export default function DailyChart({ days }) {
             minTickGap={12}
           />
           <YAxis
-            tickFormatter={(v) => `${Math.round(v / 1000)}k`}
+            tickFormatter={(v) => `${(v / 1000).toLocaleString("es-ES", { maximumFractionDigits: 1 })}k`}
             tick={{ fontSize: 10, fill: "#6b6b6b" }}
             axisLine={false}
             tickLine={false}

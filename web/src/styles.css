@@ -94,3 +94,19 @@ body { margin: 0; }
 .share-bar { height: 2px; background: #000; }
 
 .empty { color: #6b6b6b; font-size: 13px; }
+
+/* Selector de tienda dentro de la cabecera de la sección */
+.filters.inline { margin-bottom: 0; }
+
+.store-meta {
+  margin: 0 0 20px; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: #6b6b6b;
+}
+.store-meta strong { color: #000; font-weight: 400; }
+
+/* Las tarjetas nunca se invaden entre sí */
+.card { min-width: 0; }
+.card-value { overflow-wrap: anywhere; }
+
+/* Versión compacta para el detalle de tienda (puede tener 6 tarjetas) */
+.cards.compact .card { padding: 24px 16px; }
+.cards.compact .card-value { font-size: 20px; }

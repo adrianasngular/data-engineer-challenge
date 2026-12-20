@@ -4,11 +4,11 @@ export default function KpiCards({ totals }) {
   const averageTicket = totals.tickets > 0 ? totals.sales_net_eur / totals.tickets : null;
 
   const cards = [
-    { label: "Ventas netas", value: formatEur(totals.sales_net_eur) },
+    { label: "Ventas netas (EUR)", value: formatEur(totals.sales_net_eur) },
     { label: "Tickets", value: formatInt(totals.tickets) },
-    { label: "Ticket medio", value: averageTicket === null ? "—" : formatEur(averageTicket) },
+    { label: "Ticket medio (EUR)", value: averageTicket === null ? "—" : formatEur(averageTicket) },
     { label: "Unidades vendidas", value: formatInt(totals.sales_units) },
-    { label: "Devoluciones", value: formatEur(totals.returns_net_eur) },
+    { label: "Devoluciones (EUR)", value: formatEur(totals.returns_net_eur) },
   ];
 
   return (

@@ -33,7 +33,7 @@ export default function TopProducts({ data, limit, onLimitChange }) {
               <th>Modelo</th>
               <th>Familia</th>
               <th className="num">Unidades</th>
-              <th className="num">Ventas netas</th>
+              <th className="num">Ventas netas (EUR)</th>
               <th className="bar-col"></th>
             </tr>
           </thead>
