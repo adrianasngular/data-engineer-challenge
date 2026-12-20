@@ -1,7 +1,7 @@
-requests
-confluent-kafka
-snowflake-connector-python
-cryptography
-python-dotenv
-fastapi
-uvicorn[standard]
+requests==2.34.2
+confluent-kafka==2.16.2
+snowflake-connector-python==5.4.0
+cryptography==51.0.1
+python-dotenv==1.2.4
+fastapi==0.168.3
+uvicorn[standard]==0.58.0
