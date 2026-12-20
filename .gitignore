@@ -17,3 +17,6 @@ platform/k6/results/
 .DS_Store
 
 .run/
+
+web/node_modules/
+web/dist/

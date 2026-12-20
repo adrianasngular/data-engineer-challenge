@@ -41,7 +41,10 @@ api: ## Levanta tu API en :5000 en segundo plano y devuelve el control
 	fi
 
 web: ## Levanta tu dashboard en :8080 en segundo plano y devuelve el control
-	@echo "TODO: implementa 'make web'"; exit 1
+	@docker rm -f retail-web >/dev/null 2>&1 || true
+	docker build -t retail-web ./web
+	docker run -d --name retail-web -p 8080:80 $(if $(filter Linux,$(shell uname -s)),--add-host=host.docker.internal:host-gateway,) retail-web
+	@echo "Dashboard en http://localhost:8080"
 
 mcp: ## (Opcional) Arranca tu servidor MCP en :7000 en segundo plano
 	@echo "No implementado (opcional)"; exit 1
@@ -53,7 +56,9 @@ stop: ## Para la API, el dashboard, el procesamiento de eventos y el MCP
 		if kill $$pid 2>/dev/null; then echo "Parado $$(basename $$f .pid) (PID $$pid)"; \
 		else echo "$$(basename $$f .pid) no estaba en marcha"; fi; \
 		rm -f "$$f"; \
-	done; echo "make stop terminado"
+	done
+	@docker rm -f retail-web >/dev/null 2>&1 && echo "Parado web (contenedor retail-web)" || true
+	@echo "make stop terminado"
 
 selfcheck: ## Comprueba que podemos leer tu vista, tu topic y tu API (API=... KAFKA=...)
 	python -m pip install -q -r selfcheck/requirements.txt
