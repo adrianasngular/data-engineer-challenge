@@ -1,5 +1,5 @@
-const eur = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
-const int = new Intl.NumberFormat("es-ES");
+const eur = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", useGrouping: "always" });
+const int = new Intl.NumberFormat("es-ES", { useGrouping: "always" });
 
 export const formatEur = (value) => eur.format(value);
 export const formatInt = (value) => int.format(value);
