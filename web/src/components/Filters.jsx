@@ -1,5 +1,11 @@
 // Los países que admite la API (vienen del contrato serving-api.yaml)
-const COUNTRIES = ["ES", "FR", "GB", "MX", "PT"];
+const COUNTRIES = [
+  { code: "ES", name: "España" },
+  { code: "FR", name: "Francia" },
+  { code: "GB", name: "Reino Unido" },
+  { code: "MX", name: "México" },
+  { code: "PT", name: "Portugal" },
+];
 
 export default function Filters({ country, from, to, onChange }) {
   return (
@@ -8,7 +14,7 @@ export default function Filters({ country, from, to, onChange }) {
         País
         <select value={country} onChange={(e) => onChange({ country: e.target.value })}>
           {COUNTRIES.map((c) => (
-            <option key={c} value={c}>{c}</option>
+            <option key={c.code} value={c.code}>{c.name}</option>
           ))}
         </select>
       </label>

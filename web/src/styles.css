@@ -1,25 +1,58 @@
 :root {
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: #1f2933;
-  background: #f5f7fa;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #000;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
 }
 body { margin: 0; }
 
-.page { max-width: 1100px; margin: 0 auto; padding: 24px; }
+.page { max-width: 1200px; margin: 0 auto; padding: 48px 40px; }
 
-.header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px; }
-.header h1 { margin: 0; font-size: 28px; }
-.freshness { color: #52606d; font-size: 14px; }
+/* Cabecera: título fino en mayúsculas muy espaciadas y una línea negra debajo */
+.header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  border-bottom: 1px solid #000; padding-bottom: 16px; margin-bottom: 32px;
+}
+.header h1 {
+  margin: 0; font-size: 22px; font-weight: 400;
+  letter-spacing: 0.35em; text-transform: uppercase;
+}
+.freshness { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: #6b6b6b; }
 
-.filters { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
-.filters label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #52606d; }
+/* Filtros: etiqueta pequeña en mayúsculas y campo con solo una línea inferior */
+.filters { display: flex; gap: 40px; flex-wrap: wrap; margin-bottom: 48px; }
+.filters label {
+  display: flex; flex-direction: column; gap: 8px;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #6b6b6b;
+}
 .filters select,
-.filters input { padding: 6px 8px; border: 1px solid #cbd2d9; border-radius: 6px; font-size: 14px; background: white; }
+.filters input {
+  -webkit-appearance: none; appearance: none;
+  border: none; border-bottom: 1px solid #000; border-radius: 0;
+  padding: 6px 0; min-width: 150px;
+  font: inherit; font-size: 14px; letter-spacing: 0.05em; text-transform: none;
+  color: #000; background: transparent;
+}
+.filters select {
+  cursor: pointer; padding-right: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23000'/%3E%3C/svg%3E")
+    no-repeat right 2px center;
+}
+.filters select:focus,
+.filters input:focus { outline: none; border-bottom-width: 2px; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
-.card { background: white; border-radius: 10px; padding: 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-        display: flex; flex-direction: column; gap: 6px; }
-.card-label { font-size: 13px; color: #52606d; }
-.card-value { font-size: 22px; }
+/* Tarjetas: sin cajas ni sombras, separadas por líneas finas */
+.cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  border-top: 1px solid #e5e5e5; border-bottom: 1px solid #e5e5e5;
+}
+.card {
+  padding: 28px 24px; display: flex; flex-direction: column; gap: 14px;
+  border-right: 1px solid #e5e5e5;
+}
+.card:last-child { border-right: none; }
+.card-label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #6b6b6b; }
+.card-value { font-size: 26px; font-weight: 300; letter-spacing: 0.02em; }
 
-.error { color: #b42318; background: #fef3f2; padding: 10px 12px; border-radius: 6px; }
+/* Errores: discretos, sin rojo chillón */
+.error { border-left: 2px solid #000; background: #f5f5f5; padding: 10px 16px; font-size: 13px; }
