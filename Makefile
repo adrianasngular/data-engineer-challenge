@@ -75,8 +75,14 @@ dev: ## Dashboard en modo desarrollo (Vite, :5173) en segundo plano, con recarga
 		echo "Dashboard (desarrollo) en http://localhost:5173 (PID $$(cat .run/dev.pid)) - logs en .run/dev.log"; \
 	fi
 
-mcp: ## (Opcional) Arranca tu servidor MCP en :7000 en segundo plano
-	@echo "No implementado (opcional)"; exit 1
+mcp: $(VENV_READY) ## (Opcional) Arranca tu servidor MCP en :7000 en segundo plano
+	@mkdir -p .run
+	@if [ -f .run/mcp.pid ] && kill -0 $$(cat .run/mcp.pid) 2>/dev/null; then \
+		echo "El MCP ya está arrancado (PID $$(cat .run/mcp.pid))"; \
+	else \
+		nohup .venv/bin/python -m retail.mcp_server > .run/mcp.log 2>&1 & echo $$! > .run/mcp.pid; \
+		echo "MCP arrancado en http://localhost:7000/mcp (PID $$(cat .run/mcp.pid)) - logs en .run/mcp.log"; \
+	fi
 
 stop: ## Para la API, el dashboard, el procesamiento de eventos y el MCP
 	@for f in .run/*.pid; do \
